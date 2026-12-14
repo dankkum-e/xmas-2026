@@ -4,29 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>올해의 행운은 당신이었어요</title>
-<meta name="claude:search" content="크리스마스 카드 QR로 여는 연말 영상 페이지입니다. 가운데에서 영상이 재생되고, 영상 주변에 무작위로 흩어진 임직원 이름이 하나씩 커지며 금빛으로 불이 들어오고, 영상 아래에 소속과 이름이 크게 나타납니다. 짙은 초록 밤하늘에 눈이 내리는 크리스마스 카드 느낌이며, 이름은 살짝 떠다니고, 누르면 그 이름에 바로 불이 켜집니다. 이름이 나오는 카드에는 이름 오른쪽에 선물상자가 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
-:root{--tf:"Jua",system-ui,sans-serif;--nf:"Jua",system-ui,sans-serif;--tw:400;--ts:1;--ns:1;color-scheme:dark;--bg:#0d3326;--bg2:#082419;--ink:#fbf3df;--dim:rgba(251,243,223,.42);--gold:#f6cf6a;--red:#d7313f;--line:rgba(246,207,106,.22)}
+:root{color-scheme:dark;--bg:#0d3326;--bg2:#082419;--ink:#fbf3df;--dim:rgba(251,243,223,.6);--gold:#f6cf6a;--red:#d7313f;--line:rgba(246,207,106,.25)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg2)}
-body{margin:0;min-height:100%;background:radial-gradient(120% 60% at 50% 0%,#145040 0%,var(--bg) 50%,var(--bg2) 100%);color:var(--ink);font:16px/1.55 var(--nf);overflow-x:clip}
-h1,.big{font-family:var(--tf)}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(18px,4vw,40px) 16px 40px}
+body{margin:0;min-height:100%;background:radial-gradient(120% 50% at 50% 0%,#145040 0%,var(--bg) 55%,var(--bg2) 100%);color:var(--ink);font:16px/1.55 "Jua",system-ui,sans-serif;overflow-x:clip}
+body.locked{overflow:hidden}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<canvas id="snow" aria-hidden="true"></canvas>
-<main>
+<body class="locked">
 
 <style>
-header{text-align:center;margin-bottom:clamp(8px,2vw,16px)}
-header p{margin:0 0 6px;color:var(--gold);font-size:15px}
-h1{margin:0;font-size:calc(clamp(28px,5.4vw,52px)*var(--ts));line-height:1.1;font-weight:var(--tw)}
-@media(max-width:640px){main{padding-top:14px}header p{font-size:13px;margin-bottom:2px}header{margin-bottom:6px}}
+.cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(90% 60% at 50% 35%,#1a5a45 0%,var(--bg) 60%,var(--bg2) 100%);transition:opacity .7s ease,visibility .7s}
+.cover.gone{opacity:0;visibility:hidden}
+.cover-in{text-align:center;display:grid;justify-items:center;gap:14px;max-width:420px}
+.cover svg{width:min(46vw,190px);height:auto;animation:bob 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.cover.opening svg{animation:open .7s ease-in forwards}
+@keyframes open{to{transform:scale(1.35);opacity:0}}
+.cover p{margin:0;color:var(--gold);font-size:15px}
+.cover h1{margin:0;font-size:clamp(28px,8vw,44px);line-height:1.15;font-weight:400}
+.open-btn{margin-top:8px;appearance:none;border:0;border-radius:999px;background:var(--gold);color:#0b2a1e;font:inherit;font-size:20px;min-height:56px;padding:0 34px;cursor:pointer;box-shadow:0 0 0 6px rgba(246,207,106,.18),0 10px 30px rgba(0,0,0,.35)}
+.open-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cover small{color:var(--dim);font-size:13px}
+</style>
+<div class="cover" id="cover">
+  <div class="cover-in">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M50 6l5.6 11.6 12.7 1.8-9.2 8.9 2.2 12.6L50 35l-11.3 5.9 2.2-12.6-9.2-8.9 12.7-1.8z" fill="#f6cf6a"/>
+      <rect x="20" y="52" width="60" height="40" rx="4" fill="#d7313f"/>
+      <rect x="14" y="44" width="72" height="12" rx="3" fill="#e8505c"/>
+      <rect x="45" y="44" width="10" height="48" fill="#f6cf6a"/>
+      <path d="M50 44c-6-10-20-12-20-4s14 4 20 4zm0 0c6-10 20-12 20-4s-14 4-20 4z" fill="none" stroke="#f6cf6a" stroke-width="4"/>
+    </svg>
+    <p>2026 단꿈아이 · 행운의 크리스마스 카드</p>
+    <h1>올해의 행운은<br>당신이었어요</h1>
+    <button class="open-btn" id="openBtn" type="button">카드 열기</button>
+    <small>소리와 함께 영상이 시작됩니다</small>
+  </div>
+</div>
+
+<main>
+<style>
+header{text-align:center;margin-bottom:14px}
+header p{margin:0 0 2px;color:var(--gold);font-size:14px}
+header h1{margin:0;font-size:clamp(26px,6.5vw,40px);line-height:1.15;font-weight:400}
 </style>
 <header>
   <p>2026 단꿈아이 · 행운의 크리스마스 카드</p>
@@ -34,76 +60,55 @@ h1{margin:0;font-size:calc(clamp(28px,5.4vw,52px)*var(--ts));line-height:1.1;fon
 </header>
 
 <style>
-.stage{position:relative;width:100%;height:80vh}
-.n{position:absolute;left:0;top:0;appearance:none;border:1px solid var(--line);background:rgba(8,36,25,.5);color:var(--dim);font:inherit;line-height:1;padding:.55em .75em;border-radius:999px;cursor:pointer;white-space:nowrap;transform-origin:center;transition:color .6s,background .6s,scale .5s cubic-bezier(.3,1.6,.5,1),box-shadow .6s,border-color .6s;visibility:hidden;animation:drift var(--d,6s) ease-in-out var(--dl,0s) infinite alternate}
-@keyframes drift{0%{translate:calc(var(--dx,3px)*-1) calc(var(--dy,4px)*-1)}100%{translate:var(--dx,3px) var(--dy,4px)}}
-@media(max-width:640px){.n{padding:.5em .68em}}
-.stage.done .n{visibility:visible}
-.n:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.n.lit{color:#fff6dc;border-color:rgba(246,207,106,.7);box-shadow:0 0 12px rgba(246,207,106,.35);text-shadow:0 0 8px rgba(246,207,106,.6)}
-.n.on{background:var(--gold);color:#0b2a1e;border-color:#fff1c2;text-shadow:none;scale:1.75;z-index:5;box-shadow:0 0 0 4px rgba(246,207,106,.22),0 0 34px 10px rgba(246,207,106,.6);animation:drift var(--d,6s) ease-in-out var(--dl,0s) infinite alternate,glow 1.6s ease-in-out}
-@keyframes glow{0%{box-shadow:0 0 0 0 rgba(246,207,106,.7),0 0 0 0 rgba(246,207,106,0)}35%{box-shadow:0 0 0 10px rgba(246,207,106,0),0 0 44px 14px rgba(246,207,106,.7)}100%{box-shadow:0 0 0 4px rgba(246,207,106,.22),0 0 34px 10px rgba(246,207,106,.6)}}
-.stage.all .n{animation:drift var(--d,6s) ease-in-out var(--dl,0s) infinite alternate,twinkle 1.2s ease-in-out var(--tl,0s) infinite alternate}
-@keyframes twinkle{to{background:rgba(246,207,106,.9);color:#0b2a1e}}
+.screen{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:2px solid var(--gold);box-shadow:0 0 0 5px rgba(215,49,63,.35),0 16px 40px rgba(0,0,0,.4)}
+.screen iframe,.screen video,#yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen video{display:none}.screen.mp4 video{display:block}
+.unmute{position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:3;display:none;appearance:none;border:0;border-radius:999px;background:var(--gold);color:#0b2a1e;font:inherit;font-size:16px;min-height:44px;padding:0 20px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.unmute.show{display:block}
 </style>
-
-<style>
-.ctr{position:absolute;z-index:3;display:grid;gap:14px}
-.screen{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#06180f;border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(215,49,63,.35),0 18px 50px rgba(0,0,0,.45)}
-.screen video{position:absolute;inset:0;width:100%;height:100%;background:#000;display:none}
-.screen.ready video{display:block}
-.screen.ready .ph{display:none}
-.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:16px;background:radial-gradient(70% 70% at 50% 40%,#1d5a46,#06180f)}
-.ph svg{width:clamp(56px,10vw,96px);height:auto}
-.ph b{font-family:var(--tf);font-size:clamp(18px,2.6vw,24px)}
-.ph span{color:var(--dim);font-size:14px}
-</style>
-
-<style>
-.spot{position:relative;text-align:center;padding:12px 16px 14px;border-radius:16px;background:rgba(8,36,25,.7);border:1px solid var(--line)}
-.spot small{display:block;color:var(--gold);font-size:calc(14px*var(--ns));min-height:1.4em}
-.nmw,.big{font-size:calc(clamp(32px,5.4vw,52px)*var(--ts));line-height:1.1;font-weight:var(--tw);margin:2px 0 4px;min-height:1.1em}
-.big.pop{animation:pop .7s ease-out}
-@keyframes pop{0%{opacity:0;transform:translateY(8px) scale(.94);filter:blur(4px)}100%{opacity:1;transform:none;filter:none}}
-.nmw{position:relative;display:inline-block}
-.nmw .big{display:inline-block;margin:0}
-.gift{position:absolute;right:clamp(16px,4.5vw,44px);top:50%;translate:0 -50%;width:clamp(38px,6.5vw,62px);height:auto}
-.spot em{display:block;min-height:1.5em;font-style:normal;color:var(--dim);font-size:13px}
-</style>
-<div class="stage" id="stage">
- <div class="ctr" id="ctr">
-  <div class="screen" id="screen">
-    <video id="v" playsinline controls preload="metadata"></video>
-    <div class="ph">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <path d="M50 6l5.6 11.6 12.7 1.8-9.2 8.9 2.2 12.6L50 35l-11.3 5.9 2.2-12.6-9.2-8.9 12.7-1.8z" fill="#f6cf6a"/>
-        <rect x="20" y="52" width="60" height="40" rx="4" fill="#d7313f"/>
-        <rect x="14" y="44" width="72" height="12" rx="3" fill="#e8505c"/>
-        <rect x="45" y="44" width="10" height="48" fill="#f6cf6a"/>
-        <path d="M50 44c-6-10-20-12-20-4s14 4 20 4zm0 0c6-10 20-12 20-4s-14 4-20 4z" fill="none" stroke="#f6cf6a" stroke-width="4"/>
-      </svg>
-      <b>영상 준비 중이에요</b>
-      <span>완성되면 이 자리에서 재생됩니다</span>
-    </div>
-  </div>
-  <div class="spot" aria-live="polite">
-    <small id="sDept"></small>
-    <div class="nmw"><div class="big" id="sName"></div></div>
-    <em id="sCount"></em>
-    <svg class="gift" viewBox="0 0 100 100" aria-hidden="true">
-      <path d="M50 6l5.6 11.6 12.7 1.8-9.2 8.9 2.2 12.6L50 35l-11.3 5.9 2.2-12.6-9.2-8.9 12.7-1.8z" fill="#f6cf6a"/>
-      <rect x="20" y="52" width="60" height="40" rx="4" fill="#d7313f"/>
-      <rect x="14" y="44" width="72" height="12" rx="3" fill="#e8505c"/>
-      <rect x="45" y="44" width="10" height="48" fill="#f6cf6a"/>
-      <path d="M50 44c-6-10-20-12-20-4s14 4 20 4zm0 0c6-10 20-12 20-4s-14 4-20 4z" fill="none" stroke="#f6cf6a" stroke-width="4"/>
-    </svg>
-  </div>
- </div>
+<div class="screen" id="screen">
+  <div id="yt"></div>
+  <video id="v" playsinline controls preload="metadata"></video>
+  <button class="unmute" id="unmute" type="button">소리 켜기</button>
 </div>
 
 <style>
-footer{text-align:center;margin-top:20px;color:var(--dim);font-size:14px}
+.spot{position:relative;margin-top:14px;text-align:center;padding:14px 76px 16px;border-radius:16px;background:rgba(8,36,25,.7);border:1px solid var(--line)}
+.spot small{display:block;color:var(--gold);font-size:14px;min-height:1.5em}
+.big{font-size:clamp(34px,8vw,48px);line-height:1.1;min-height:1.1em}
+.spot .txt{transition:opacity .45s ease}
+.spot .txt.fade{opacity:0}
+.gift{position:absolute;right:clamp(16px,4.5vw,32px);top:50%;translate:0 -50%;width:clamp(40px,10vw,56px);height:auto}
+@media(max-width:400px){.spot{padding-inline:60px}}
+</style>
+<div class="spot" aria-live="polite">
+  <div class="txt" id="txt"><small id="sDept"></small><div class="big" id="sName"></div></div>
+  <svg class="gift" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 6l5.6 11.6 12.7 1.8-9.2 8.9 2.2 12.6L50 35l-11.3 5.9 2.2-12.6-9.2-8.9 12.7-1.8z" fill="#f6cf6a"/>
+    <rect x="20" y="52" width="60" height="40" rx="4" fill="#d7313f"/>
+    <rect x="14" y="44" width="72" height="12" rx="3" fill="#e8505c"/>
+    <rect x="45" y="44" width="10" height="48" fill="#f6cf6a"/>
+    <path d="M50 44c-6-10-20-12-20-4s14 4 20 4zm0 0c6-10 20-12 20-4s-14 4-20 4z" fill="none" stroke="#f6cf6a" stroke-width="4"/>
+  </svg>
+</div>
+
+<style>
+.credits{margin-top:36px;text-align:center}
+.credits h2{margin:0 0 18px;font-weight:400;font-size:22px;color:var(--gold)}
+.credits h2::before,.credits h2::after{content:"";display:inline-block;width:36px;height:1px;background:var(--line);vertical-align:middle;margin:0 12px}
+.sil{margin:0 0 22px}
+.sil h3{margin:0 0 8px;font-weight:400;font-size:18px}
+.team{margin:0 0 8px}
+.team b{display:block;font-weight:400;font-size:13px;color:var(--gold);margin-bottom:2px}
+.team span{display:inline-block;margin:0 7px;font-size:16px;color:var(--dim)}
+</style>
+<section class="credits">
+  <h2 id="crTitle">함께한 사람들</h2>
+  <div id="list"></div>
+</section>
+
+<style>
+footer{text-align:center;margin-top:28px;color:var(--dim);font-size:14px}
 </style>
 <footer>함께해 준 모든 분께, 메리 크리스마스</footer>
 </main>
@@ -113,7 +118,7 @@ footer{text-align:center;margin-top:20px;color:var(--dim);font-size:14px}
 /* 영상: 아래 따옴표 안의 유튜브 링크만 바꾸면 그 영상으로 바뀝니다 (비워 두면 같은 위치의 video.mp4 재생) */
 const YOUTUBE_LINK = 'https://youtu.be/RYWwZrIFvbE';
 const VIDEO_SRC = 'video.mp4';
-const STEP_MS = 1600;
+const STEP_MS = 2600;
 
 /* [실, 팀, 이름] — 조직도 2026.11.20 기준, 대표이사·부사장 제외 */
 const P = [
@@ -143,184 +148,87 @@ const P = [
  ['CC Labs','','최민지'],
 ];
 const N = P.length;
-
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-const stage = document.getElementById('stage'), screen = document.getElementById('screen'), ctr = document.getElementById('ctr');
-
-/* 이름 버튼 만들기 — 크기도 조금씩 다르게 */
-stage.insertAdjacentHTML('beforeend', P.map((p, i) => `<button class="n" type="button" data-i="${i}" aria-label="${esc(p[1] ? p[0] + ' ' + p[1] + ' ' + p[2] : p[0] + ' ' + p[2])}">${esc(p[2])}</button>`).join(''));
-const chips = [...stage.querySelectorAll('.n')];
-const sizeMul = P.map(() => 0.88 + Math.random() * 0.3);
-const rnd = (a, b) => a + Math.random() * (b - a);
-chips.forEach((b, i) => {
-  const st = b.style;
-  st.setProperty('--dx', (Math.random() < .5 ? -1 : 1) * rnd(1.5, 4).toFixed(1) + 'px');
-  st.setProperty('--dy', (Math.random() < .5 ? -1 : 1) * (innerWidth < 640 ? rnd(1.5, 3) : rnd(2.5, 5)).toFixed(1) + 'px');
-  st.setProperty('--d', rnd(3.2, 6.5).toFixed(2) + 's');
-  st.setProperty('--dl', (-rnd(0, 6)).toFixed(2) + 's');
-  st.setProperty('--tl', [0, .4, .8][i % 3] + 's');
-});
-
-/* 영상 주변에 겹치지 않게 무작위로 흩뿌리기 */
-let lastLayoutW = 0;
-function layout() {
-  const W = stage.clientWidth;
-  lastLayoutW = innerWidth;
-  const phone = W < 640;
-  const ns = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ns')) || 1;
-  const base = (phone ? 13 : W < 960 ? 15 : 17) * ns;
-  chips.forEach((b, i) => { b.style.fontSize = (base * sizeMul[i]).toFixed(1) + 'px'; });
-  const sz = chips.map(b => [b.offsetWidth, b.offsetHeight]);
-  const vw = phone ? W : Math.min(660, W * 0.52);
-  ctr.style.width = vw + 'px';
-  const vh = ctr.offsetHeight;
-  const gap = phone ? 5 : 9;
-  const pad = phone ? 10 : 20;
-  const area = sz.reduce((s, [w, h]) => s + (w + gap) * (h + gap), 0);
-  /* 휴대폰: 영상이 첫 화면에 보이도록 위에는 이름 두 줄 정도만, 나머지는 아래에 촘촘히 */
-  const topBand = phone ? Math.round(Math.max(...sz.map(z => z[1])) * 2 + gap * 2) : 0;
-  let H = phone ? topBand + pad * 2 + vh + (area * 0.95 - topBand * W) / W : Math.max(vh + 200, (area * 1.35) / W + vh);
-  if (phone) {
-    /* 휴대폰: 줄 단위로 빽빽하게 채우되 간격과 높낮이를 무작위로 흐트러뜨림 */
-    const ids = shuffle([...P.keys()]);
-    const rowH = Math.max(...sz.map(z => z[1])) + 4, jit = 9;
-    const rows = [];
-    let k = 0;
-    while (k < ids.length) {
-      const row = []; let used = 0;
-      while (k < ids.length && used + sz[ids[k]][0] + (row.length ? 6 : 0) <= W) { used += sz[ids[k]][0] + (row.length ? 6 : 0); row.push(ids[k++]); }
-      rows.push({ row, used });
-    }
-    const pos = [];
-    let y = 0;
-    rows.forEach(({ row, used }, ri) => {
-      if (ri === 2) y += pad;                       /* 위 두 줄 다음에 영상 자리 */
-      if (ri === 2) { ctr.style.top = y + 'px'; y += vh + pad; }
-      const free = W - used + (row.length - 1) * 6;
-      const wts = row.map(() => 0.4 + Math.random()); wts.push(0.4 + Math.random() * 0.6);
-      const tot = wts.reduce((a, b) => a + b, 0);
-      let x = free * wts[wts.length - 1] / tot / 2;
-      row.forEach((id, j) => {
-        pos[id] = [x, y + Math.random() * jit];
-        x += sz[id][0] + free * wts[j] / tot;
-      });
-      y += rowH + jit;
-    });
-    if (rows.length <= 2) { ctr.style.top = y + pad + 'px'; y += vh + pad * 2; }
-    stage.style.height = y + 'px';
-    ctr.style.left = '0px';
-    pos.forEach((p, i) => { chips[i].style.left = p[0] + 'px'; chips[i].style.top = p[1] + 'px'; });
-    stage.classList.add('done');
-    return;
-  }
-  for (let round = 0; round < 24; round++) {
-    const vx = (W - vw) / 2, vy = phone ? topBand + pad : (H - vh) / 2;
-    const box = [vx - pad, vy - pad, vx + vw + pad, vy + vh + pad];
-    const placed = [];
-    let ok = true;
-    for (const i of shuffle([...P.keys()])) {
-      const [w, h] = sz[i];
-      let spot = null;
-      for (let t = 0; t < 1200 && !spot; t++) {
-        const x = Math.random() * (W - w), y = Math.random() * (H - h);
-        const r = [x, y, x + w, y + h];
-        const hit = q => r[0] < q[2] + gap && r[2] + gap > q[0] && r[1] < q[3] + gap && r[3] + gap > q[1];
-        if (hit(box)) continue;
-        if (placed.some(p => hit(p.r))) continue;
-        spot = r;
-      }
-      if (!spot) { ok = false; break; }
-      placed.push({ i, r: spot });
-    }
-    if (ok) {
-      stage.style.height = H + 'px';
-      ctr.style.left = vx + 'px'; ctr.style.top = vy + 'px';
-      placed.forEach(({ i, r }) => { chips[i].style.left = r[0] + 'px'; chips[i].style.top = r[1] + 'px'; });
-      stage.classList.add('done');
-      return;
-    }
-    H *= 1.05;
-  }
+/* 아래 명단: 실 → 팀 순서로 정리 */
+const groups = [];
+for (const [sil, team, name] of P) {
+  let g = groups.find(x => x.sil === sil); if (!g) groups.push(g = { sil, teams: [] });
+  let t = g.teams.find(x => x.team === team); if (!t) g.teams.push(t = { team, names: [] });
+  t.names.push(name);
 }
+document.getElementById('crTitle').textContent = `함께한 ${N}명`;
+document.getElementById('list').innerHTML = groups.map(g => `<div class="sil"><h3>${esc(g.sil)}</h3>${g.teams.map(t => `<div class="team">${t.team ? `<b>${esc(t.team)}</b>` : ''}${t.names.map(n => `<span>${esc(n)}</span>`).join('')}</div>`).join('')}</div>`).join('');
 
-/* 한 명씩 불 켜기 */
-let order = shuffle([...P.keys()]), pos = -1, lit = new Set(), cur = -1, hold = 0;
-function paint() { chips.forEach((b, i) => { b.classList.toggle('lit', lit.has(i)); b.classList.toggle('on', i === cur); }); }
-const sDept = document.getElementById('sDept'), sName = document.getElementById('sName'), sCount = document.getElementById('sCount');
-function pop() { sName.classList.remove('pop'); void sName.offsetWidth; sName.classList.add('pop'); }
-function show(i) {
-  cur = i; lit.add(i);
+/* 카드: 한 명씩 천천히 */
+const txt = document.getElementById('txt'), sDept = document.getElementById('sDept'), sName = document.getElementById('sName');
+let order = shuffle([...P.keys()]), pos = -1;
+function setCard(i) {
   const [sil, team, name] = P[i];
   sDept.textContent = team ? `${sil} · ${team}` : sil;
-  sName.textContent = name; pop();
-  sCount.textContent = `${lit.size} / ${N}`;
-  paint();
+  sName.textContent = name;
 }
 function next() {
-  if (hold) { hold--; return; }
   pos++;
-  if (pos >= order.length) {
-    /* 모두 켜지면 다 같이 반짝이다가 새로 섞어 처음부터 */
-    cur = -1; paint(); stage.classList.add('all');
-    sDept.textContent = ''; sName.textContent = '모두 고마웠어요'; pop(); sCount.textContent = `${N}명`;
-    order = shuffle([...P.keys()]); pos = -1; hold = 3;
-    setTimeout(() => { stage.classList.remove('all'); lit = new Set(); paint(); }, STEP_MS * 3);
-    return;
-  }
-  show(order[pos]);
+  if (pos >= order.length) { order = shuffle([...P.keys()]); pos = 0; }
+  txt.classList.add('fade');
+  setTimeout(() => { setCard(order[pos]); txt.classList.remove('fade'); }, 450);
 }
-stage.addEventListener('click', e => { const b = e.target.closest('.n'); if (!b) return; show(+b.dataset.i); hold = 1; });
-
-sDept.textContent = ' '; sName.textContent = ' '; sCount.textContent = `0 / ${N}`;
-layout();
-document.fonts && document.fonts.ready.then(layout);
-addEventListener('resize', () => { if (innerWidth !== lastLayoutW) layout(); });
-next();
+setCard(order[0]); pos = 0;
 setInterval(next, STEP_MS);
 
 /* 영상 */
-const v = document.getElementById('v');
+const screen = document.getElementById('screen'), v = document.getElementById('v'), unmute = document.getElementById('unmute');
 const ytId = (YOUTUBE_LINK.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/) || YOUTUBE_LINK.match(/^([\w-]{11})$/) || [])[1];
+let player = null, ready = false, want = false;
+
+function startYT() {
+  player.playVideo();
+  /* 휴대폰이 소리 재생을 막으면: 소리 없이 먼저 틀고 '소리 켜기' 버튼 보이기 */
+  setTimeout(() => {
+    const s = player.getPlayerState && player.getPlayerState();
+    if (s !== 1 && s !== 3) { player.mute(); player.playVideo(); unmute.classList.add('show'); }
+    else if (player.isMuted && player.isMuted()) unmute.classList.add('show');
+  }, 1500);
+}
+unmute.addEventListener('click', () => { if (player) { player.unMute(); player.setVolume(100); player.playVideo(); } unmute.classList.remove('show'); });
+
+let fallbackTimer = 0;
 if (ytId) {
-  v.remove();
-  const f = document.createElement('iframe');
-  f.src = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&playsinline=1`;
-  f.title = '올해의 행운은 당신이었어요 영상';
-  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  f.allowFullscreen = true;
-  f.referrerPolicy = 'strict-origin-when-cross-origin';
-  screen.prepend(f);
-  screen.classList.add('ready');
+  window.onYouTubeIframeAPIReady = () => {
+    clearTimeout(fallbackTimer);
+    player = new YT.Player('yt', {
+      host: 'https://www.youtube-nocookie.com',
+      videoId: ytId,
+      playerVars: { playsinline: 1, rel: 0, origin: location.origin },
+      events: { onReady: () => { ready = true; if (want) startYT(); } }
+    });
+  };
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  /* 유튜브 재생 도구를 못 불러오면 일반 재생 화면으로 */
+  fallbackTimer = setTimeout(() => {
+    if (player) return;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&playsinline=1`;
+    f.title = '올해의 행운은 당신이었어요 영상';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    document.getElementById('yt').replaceWith(f);
+  }, 6000);
 } else {
-  v.addEventListener('loadedmetadata', () => screen.classList.add('ready'));
-  v.addEventListener('error', () => screen.classList.remove('ready'));
-  v.src = VIDEO_SRC;
+  screen.classList.add('mp4'); v.src = VIDEO_SRC;
 }
 
-/* 눈 */
-const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const cv = document.getElementById('snow'), cx = cv.getContext('2d');
-let SW = 0, SH = 0, flakes = [];
-function size() {
-  const d = Math.min(devicePixelRatio || 1, 2);
-  SW = innerWidth; SH = innerHeight; cv.width = SW * d; cv.height = SH * d; cx.setTransform(d, 0, 0, d, 0, 0);
-  flakes = Array.from({ length: Math.round(Math.min(90, SW / 12)) }, () => ({ x: Math.random() * SW, y: Math.random() * SH, r: Math.random() * 2.2 + .6, s: Math.random() * .6 + .25, w: Math.random() * 6.28 }));
-}
-function draw() {
-  cx.clearRect(0, 0, SW, SH);
-  cx.fillStyle = 'rgba(255,250,235,.75)';
-  for (const f of flakes) {
-    if (!reduce) { f.y += f.s; f.w += .01; f.x += Math.sin(f.w) * .3; if (f.y > SH + 4) { f.y = -4; f.x = Math.random() * SW; } }
-    cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.28); cx.fill();
-  }
-  if (!reduce) requestAnimationFrame(draw);
-}
-let lastW = innerWidth;
-addEventListener('resize', () => { if (innerWidth !== lastW || Math.abs(innerHeight - SH) > 160) { lastW = innerWidth; size(); if (reduce) draw(); } });
-size(); draw();
-
+/* 카드 열기 */
+const cover = document.getElementById('cover');
+document.getElementById('openBtn').addEventListener('click', () => {
+  cover.classList.add('opening');
+  setTimeout(() => { cover.classList.add('gone'); document.body.classList.remove('locked'); }, 450);
+  if (ytId) { want = true; if (ready) startYT(); }
+  else { v.play().catch(() => {}); }
+});
 }
 </script>
 </body>
