@@ -96,21 +96,22 @@ header h1{margin:0;font-size:clamp(26px,6.5vw,40px);line-height:1.15;font-weight
 .credits{margin-top:36px;text-align:center}
 .credits h2{margin:0 0 18px;font-weight:400;font-size:22px;color:var(--gold)}
 .credits h2::before,.credits h2::after{content:"";display:inline-block;width:36px;height:1px;background:var(--line);vertical-align:middle;margin:0 12px}
-.sil{margin:0 0 22px}
-.sil h3{margin:0 0 8px;font-weight:400;font-size:18px}
-.team{margin:0 0 8px}
+.roll{position:relative;height:min(60vh,520px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.roll-in{will-change:transform;animation:roll var(--dur,80s) linear infinite}
+@keyframes roll{from{transform:translateY(var(--from,520px))}to{transform:translateY(var(--to,-2000px))}}
+@media (prefers-reduced-motion:reduce){.roll{height:auto;-webkit-mask-image:none;mask-image:none}}
+.sil{margin:0 0 34px}
+.sil h3{margin:0 0 10px;font-weight:400;font-size:19px}
+.team{margin:0 0 12px}
+.end{margin:46px 0 10px;font-size:18px;color:var(--gold)}
 .team b{display:block;font-weight:400;font-size:13px;color:var(--gold);margin-bottom:2px}
-.team span{display:inline-block;margin:0 7px;font-size:16px;color:var(--dim)}
+.team span{display:inline-block;margin:0 7px;font-size:17px;color:rgba(251,243,223,.82)}
 </style>
 <section class="credits">
   <h2 id="crTitle">함께한 사람들</h2>
-  <div id="list"></div>
+  <div class="roll" id="roll"><div class="roll-in" id="list"></div></div>
 </section>
 
-<style>
-footer{text-align:center;margin-top:28px;color:var(--dim);font-size:14px}
-</style>
-<footer>함께해 준 모든 분께, 메리 크리스마스</footer>
 </main>
 
 <script>
@@ -120,8 +121,11 @@ const YOUTUBE_LINK = 'https://youtu.be/RYWwZrIFvbE';
 const VIDEO_SRC = 'video.mp4';
 const STEP_MS = 2600;
 
-/* [실, 팀, 이름] — 조직도 2026.11.20 기준, 대표이사·부사장 제외 */
+/* [실, 팀, 이름] — 조직도 2026.11.20 기준 (정훈석 팀장은 12/16 퇴사로 제외) */
 const P = [
+ ['임원','공동대표이사','설민석'],
+ ['임원','사장','장군'],
+ ['임원','부사장','김형배'],
  ['교육사업실','','박은정'],
  ...['정보배','오하나','양원석','장유림','김가은','오상미','정지혜','김성진','김은화','김설희','김예람'].map(n=>['교육사업실','기획운영팀',n]),
  ...['김서형','이승오','고태림'].map(n=>['교육사업실','마케팅팀',n]),
@@ -143,7 +147,7 @@ const P = [
  ['경영지원실','','이진우'],
  ...['도영선','김경연'].map(n=>['경영지원실','전략팀',n]),
  ...['윤희순','김태우','이단비'].map(n=>['경영지원실','재무팀',n]),
- ...['정훈석','강수진','박준식'].map(n=>['경영지원실','인사팀',n]),
+ ...['강수진','박준식'].map(n=>['경영지원실','인사팀',n]),
  ['CC Labs','','안철완'],
  ['CC Labs','','최민지'],
 ];
@@ -159,14 +163,28 @@ for (const [sil, team, name] of P) {
   t.names.push(name);
 }
 document.getElementById('crTitle').textContent = `함께한 ${N}명`;
-document.getElementById('list').innerHTML = groups.map(g => `<div class="sil"><h3>${esc(g.sil)}</h3>${g.teams.map(t => `<div class="team">${t.team ? `<b>${esc(t.team)}</b>` : ''}${t.names.map(n => `<span>${esc(n)}</span>`).join('')}</div>`).join('')}</div>`).join('');
+document.getElementById('list').innerHTML = groups.map(g => `<div class="sil"><h3>${esc(g.sil)}</h3>${g.teams.map(t => `<div class="team">${t.team ? `<b>${esc(t.team)}</b>` : ''}${t.names.map(n => `<span>${esc(n)}</span>`).join('')}</div>`).join('')}</div>`).join('') + '<p class="end">함께해 준 모든 분께, 메리 크리스마스</p>';
+
+/* 엔딩 크레딧처럼 천천히 올라가기 (1초에 약 30px) */
+const roll = document.getElementById('roll'), list = document.getElementById('list');
+let rollW = 0;
+function setRoll() {
+  rollW = innerWidth;
+  const h = roll.clientHeight, c = list.scrollHeight;
+  list.style.setProperty('--from', h + 'px');
+  list.style.setProperty('--to', -c + 'px');
+  list.style.setProperty('--dur', ((h + c) / 30).toFixed(1) + 's');
+}
+setRoll();
+document.fonts && document.fonts.ready.then(setRoll);
+addEventListener('resize', () => { if (innerWidth !== rollW) setRoll(); });
 
 /* 카드: 한 명씩 천천히 */
 const txt = document.getElementById('txt'), sDept = document.getElementById('sDept'), sName = document.getElementById('sName');
 let order = shuffle([...P.keys()]), pos = -1;
 function setCard(i) {
   const [sil, team, name] = P[i];
-  sDept.textContent = team ? `${sil} · ${team}` : sil;
+  sDept.textContent = sil === '임원' ? team : team ? `${sil} · ${team}` : sil;
   sName.textContent = name;
 }
 function next() {
