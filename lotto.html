@@ -322,8 +322,9 @@ function renderVideo(force) {
   if (newest !== vNewest || !days.some(d => d.day === vDay)) { vNewest = newest; vDay = newest; force = true; }
   $('vtabs').innerHTML = days.length > 1 ? days.map(d => `<button type="button" data-d="${d.day}" aria-pressed="${d.day === vDay}">${d.label}</button>`).join('') : '';
   if (!force) return;
-  const day = vDay, id = ytId(loaded[day].video);
+  const day = vDay, link = (loaded[day].video || '').trim(), id = ytId(link);
   $('hVideo').textContent = `${DAYS[day - 1].label} 추첨 영상`;
+  if (link && !id) { playFile(day, link); return; }
   if (!id) { $('screen').innerHTML = `<div class="ph">추첨 영상을 준비하고 있습니다</div>`; return; }
   $('screen').innerHTML = '<div id="ytp"></div>';
   loadYT().then(() => {
@@ -341,6 +342,31 @@ function renderVideo(force) {
       $('screen').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&autoplay=1" title="${DAYS[day - 1].label} 추첨 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     };
   });
+}
+/* 저장소에 직접 올린 영상(원본 화질): .m3u8(나눠 올린 영상) 또는 .mp4 */
+let hlsPromise = null;
+function loadHls() {
+  if (hlsPromise) return hlsPromise;
+  hlsPromise = new Promise((res, rej) => {
+    if (window.Hls) return res();
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+    sc.onload = () => res(); sc.onerror = () => rej();
+    document.head.appendChild(sc);
+  });
+  return hlsPromise;
+}
+function playFile(day, link) {
+  $('screen').innerHTML = `<video id="vfile" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>`;
+  const v = $('vfile');
+  v.addEventListener('playing', () => markWatched(day));
+  const failed = () => { if (vDay !== day) return; $('screen').innerHTML = `<div class="ph">영상을 불러오지 못했습니다.<br>잠시 후 새로고침해 주세요.</div>`; markWatched(day); };
+  if (!/\.m3u8($|\?)/.test(link) || v.canPlayType('application/vnd.apple.mpegurl')) { v.src = link; v.addEventListener('error', failed); return; }
+  loadHls().then(() => {
+    if (vDay !== day || !window.Hls || !Hls.isSupported()) return failed();
+    const h = new Hls(); h.loadSource(link); h.attachMedia(v);
+    h.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) failed(); });
+  }).catch(failed);
 }
 /* 유튜브 재생 감지 도구 */
 let ytPromise = null;
@@ -361,7 +387,7 @@ function loadYT() {
 }
 /* 영상을 재생해야 그날 번호를 볼 수 있음 (영상 링크가 없으면 바로 볼 수 있음) */
 const watchKey = d => `xmas26-watched-${d.day}`;
-const watched = d => !ytId(loaded[d.day] && loaded[d.day].video) || store.get(watchKey(d)) === '1';
+const watched = d => !(loaded[d.day] && (loaded[d.day].video || '').trim()) || store.get(watchKey(d)) === '1';
 function markWatched(day) {
   const d = DAYS[day - 1];
   if (store.get(watchKey(d)) === '1') return;
