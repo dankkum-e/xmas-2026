@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>행운의 크리스마스 번호 공개</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@900&text=0123456789%3F&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d3326;--bg2:#082419;--ink:#fbf3df;--dim:rgba(251,243,223,.62);--gold:#f6cf6a;--red:#d7313f;--line:rgba(246,207,106,.25);--panel:rgba(8,36,25,.72)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2)}
+body{margin:0;min-height:100%;background:radial-gradient(120% 50% at 50% 0%,#145040 0%,var(--bg) 55%,var(--bg2) 100%);color:var(--ink);font:16px/1.55 "Jua",system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:22px 16px 48px}
+button,input{font:inherit;color:inherit}
+
+header{text-align:center;margin-bottom:16px}
+header p{margin:0 0 2px;color:var(--gold);font-size:14px}
+header h1{margin:0;font-size:clamp(26px,6.5vw,40px);line-height:1.15;font-weight:400}
+
+.panel{margin-top:16px;padding:18px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.panel h2{margin:0 0 12px;font-weight:400;font-size:20px;color:var(--gold);text-align:center}
+
+/* 번호판 */
+.board{display:grid;grid-template-columns:1fr 1fr 1.45fr;gap:10px}
+.day{text-align:center;padding:10px 4px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(246,207,106,.12)}
+.day.on{border-color:var(--line);background:rgba(246,207,106,.07)}
+.day b{display:block;font-weight:400;font-size:15px}
+.day small{display:block;color:var(--dim);font-size:12px;margin-bottom:8px}
+.balls{display:flex;justify-content:center;gap:6px;flex-wrap:nowrap}
+/* 번호 공: 카드 번호 내지와 같은 모양 (1~9 노랑 · 10~19 파랑 · 20~30 빨강) */
+.ball{--s:clamp(38px,10.5vw,52px);--c:#e3ad3f;--hi:#f0d49c;--lo:#d19f3a;width:var(--s);height:var(--s);flex:none;border-radius:50%;display:grid;place-items:center;font:900 calc(var(--s)*.4)/1 "Noto Sans KR","Noto Sans CJK KR",sans-serif;letter-spacing:-.03em;color:#3b3532;background:radial-gradient(circle closest-side,#fff 0 60%,transparent 61.5%),radial-gradient(circle at 30% 24%,var(--hi) 0%,var(--c) 46%,var(--c) 78%),var(--c);box-shadow:inset 0 calc(var(--s)*-.07) 0 var(--lo),0 3px 7px rgba(0,0,0,.28)}
+.ball.n1{--c:#e3ad3f;--hi:#f0d49c;--lo:#d19f3a}
+.ball.n2{--c:#5f93c4;--hi:#a9c5df;--lo:#5787b4}
+.ball.n3{--c:#d0605a;--hi:#e6aeab;--lo:#bf5852}
+.ball.lucky{outline:2.5px solid #e3ad3f;outline-offset:2.5px}
+.ball.wait{background:transparent;color:var(--dim);font-family:"Jua",sans-serif;box-shadow:none;border:2px dashed color-mix(in srgb,var(--ink) 32%,transparent)}
+.ball.wait.lucky{outline:none;border:2px solid #e3ad3f;background:rgba(253,246,230,.12);color:#e3ad3f}
+.ball.cover{background:radial-gradient(circle at 32% 28%,#ff8a93 0%,#d7313f 55%,#a01d2a 100%);color:#fff;font-family:"Jua",sans-serif;box-shadow:0 3px 7px rgba(0,0,0,.28)}
+.ball.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{0%{transform:scale(.3) rotate(-90deg);opacity:0}100%{transform:none;opacity:1}}
+.lucky-tag{display:block;margin-top:6px;font-size:11.5px;white-space:nowrap;letter-spacing:-.02em;color:var(--gold)}
+
+.status{margin:14px 0 0;text-align:center;font-size:16px}
+.status .cd{color:var(--gold);font-size:20px}
+.btn{appearance:none;border:0;border-radius:999px;background:var(--gold);color:#0b2a1e;font-size:17px;min-height:48px;padding:0 24px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.btn:focus-visible,.tab:focus-visible,.pick:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.center{text-align:center;margin-top:12px}
+
+/* 영상 */
+.screen{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:2px solid var(--gold);box-shadow:0 0 0 5px rgba(215,49,63,.3),0 14px 34px rgba(0,0,0,.4)}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--dim);padding:16px}
+.vtabs{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.vtabs button{appearance:none;border:0;border-radius:999px;min-height:40px;padding:0 16px;background:rgba(255,255,255,.08);color:var(--ink);cursor:pointer;font-size:15px}
+.vtabs button[aria-pressed="true"]{background:var(--gold);color:#0b2a1e}
+
+/* 내 카드 확인 */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:999px;background:rgba(0,0,0,.25);margin-bottom:14px}
+.tab{appearance:none;border:0;border-radius:999px;min-height:44px;background:transparent;color:var(--dim);cursor:pointer;font-size:16px}
+.tab[aria-selected="true"]{background:var(--gold);color:#0b2a1e}
+.noform{display:flex;gap:8px;align-items:stretch;justify-content:center}
+.noform label{display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:14px;background:#fbf3df;color:#0b2a1e;font-size:18px}
+.noform input{width:4.2em;border:0;background:transparent;color:#0b2a1e;font-size:24px;padding:8px 0;outline:none;text-align:center}
+.noform input::placeholder{color:rgba(11,42,30,.35)}
+.hint{margin:10px 0 0;text-align:center;color:var(--dim);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;max-width:380px;margin:0 auto}
+.pick{appearance:none;border:0;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.08);color:var(--ink);font-size:18px;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(251,243,223,.2)}
+.pick[aria-pressed="true"]{background:var(--gold);color:#0b2a1e;box-shadow:none}
+.pick{font:900 17px/1 "Noto Sans KR","Noto Sans CJK KR",sans-serif;letter-spacing:-.03em}
+.pick.n1[aria-pressed="true"]{background:#e3ad3f;color:#fff}
+.pick.n2[aria-pressed="true"]{background:#5f93c4;color:#fff}
+.pick.n3[aria-pressed="true"]{background:#d0605a;color:#fff}
+.pickbar{display:flex;justify-content:space-between;align-items:center;max-width:380px;margin:10px auto 0;color:var(--dim);font-size:14px}
+.pickbar button{appearance:none;border:0;background:none;color:var(--gold);cursor:pointer;font-size:14px;min-height:36px}
+
+.result{margin-top:16px;padding:16px 14px;border-radius:14px;background:rgba(0,0,0,.25);text-align:center;display:none}
+.result.show{display:block;animation:fadeup .4s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.result .who{color:var(--gold);font-size:15px;margin:0 0 8px}
+.result .row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.result .row .ball{--s:clamp(34px,9vw,44px)}
+.ball.hit{outline:3px solid var(--red);outline-offset:2px}
+.ball.miss{opacity:.3;filter:grayscale(.6)}
+.result .msg{margin:10px 0 0;font-size:18px}
+.result .sub{margin:4px 0 0;color:var(--dim);font-size:14px}
+.rank{font-size:clamp(40px,12vw,60px);line-height:1.1;color:var(--gold);margin:4px 0}
+.prize{font-size:18px}
+.result .item{margin:2px 0 0;color:var(--gold);font-size:15px}
+td small.item{display:block;margin-top:2px;color:var(--dim);font-size:12px;line-height:1.35}
+
+/* 등수 기준 */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;text-align:center;border-bottom:1px solid rgba(246,207,106,.14)}
+th{font-weight:400;color:var(--gold);font-size:14px}
+td:first-child{color:var(--gold)}
+td:nth-child(-n+3),th{white-space:nowrap}
+td:last-child{word-break:keep-all;font-size:14px}
+th,td{padding:9px 4px}
+.note{margin:10px 0 0;color:var(--dim);font-size:13px;text-align:center}
+
+footer{margin-top:26px;text-align:center}
+footer a{color:var(--gold);text-decoration:none;font-size:15px}
+footer p{color:var(--dim);font-size:13px;margin:8px 0 0}
+
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.confetti i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:380px){.board{grid-template-columns:1fr 1fr;}.day.d3{grid-column:1/-1}}
+
+/* ───── 크리스마스 꾸밈 ───── */
+:root{--snow:#fff;--wire:rgba(0,0,0,.55);--b1:#ff5a5f;--b2:#ffd166;--b3:#4cc38a;--b4:#5fa8ff;--leaf:#2f8a5b;--leaf2:#1f6b45;--berry:#e0313f;--tree:#0a2c1f;--onAccent:#0b2a1e}
+.btn,.tab[aria-selected="true"],.vtabs button[aria-pressed="true"],.pick[aria-pressed="true"]{color:var(--onAccent)}
+.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+main{position:relative;z-index:2}
+.garland{position:relative;z-index:3;height:46px;margin-bottom:-8px;overflow:hidden}
+.garland svg{display:block;width:100%;height:46px}
+.garland .bulb{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1;filter:drop-shadow(0 0 4px currentColor)}50%{opacity:.45;filter:none}}
+header h1{position:relative}
+.holly{display:block;width:120px;height:30px;margin:6px auto 0}
+.panel{position:relative}
+.panel h2{display:flex;align-items:center;justify-content:center;gap:10px}
+.panel h2::before,.panel h2::after{content:"";width:16px;height:16px;flex:none;background:currentColor;opacity:.75;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.sprig{position:absolute;width:58px;height:44px;pointer-events:none}
+.sprig.tr{top:-16px;right:-8px;transform:rotate(18deg)}
+.sprig.tl{top:-16px;left:-8px;transform:scaleX(-1) rotate(18deg)}
+.board .balls{gap:5px}
+.board .ball{--s:clamp(34px,9.4vw,50px)}
+.board .d3 .balls{gap:4px}
+.trees{display:block;width:100%;height:auto;margin-top:22px}
+
+/* ───── 색상: B안 겨울 밤하늘 (네이비 + 골드) ───── */
+:root{--bg:#14213d;--bg2:#0a1328;--ink:#f4f1ea;--dim:rgba(244,241,234,.6);--gold:#f2c76b;--red:#e2485a;--line:rgba(242,199,107,.25);--panel:rgba(10,19,40,.72);--onAccent:#14213d;--tree:#1f6b4c;--wire:rgba(255,255,255,.35)}
+body{background:radial-gradient(120% 50% at 50% 0%,#24386a 0%,var(--bg) 55%,var(--bg2) 100%)}
+.screen{box-shadow:0 0 0 5px rgba(226,72,90,.3),0 14px 34px rgba(0,0,0,.4)}
+
+.btn[aria-disabled="true"]{opacity:.55;box-shadow:none}
+.screen .cover{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;cursor:pointer;background:#000 center/cover no-repeat}
+.screen .cover span{display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-size:17px}
+.screen .cover span::before{content:"";width:0;height:0;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.screen.flash{animation:flash 1s ease 2}
+@keyframes flash{50%{box-shadow:0 0 0 8px var(--gold),0 14px 34px rgba(0,0,0,.4)}}
+</style>
+</head>
+<body>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+<div class="garland" id="garland" aria-hidden="true"></div>
+<main>
+<header>
+  <p>2026 단꿈아이 · 행운의 크리스마스 카드</p>
+  <h1>행운의 크리스마스 번호 공개</h1>
+  <svg class="holly" viewBox="0 0 120 30" aria-hidden="true">
+    <path d="M58 15c-8-9-22-10-30-4 5 0 7 3 6 6 4-2 7 0 7 4 4-3 9-4 17-6z" fill="var(--leaf)"/>
+    <path d="M62 15c8-9 22-10 30-4-5 0-7 3-6 6-4-2-7 0-7 4-4-3-9-4-17-6z" fill="var(--leaf2)"/>
+    <path d="M2 15h22M96 15h22" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+    <circle cx="55" cy="18" r="4.5" fill="var(--berry)"/><circle cx="65" cy="18" r="4.5" fill="var(--berry)"/><circle cx="60" cy="11" r="4.5" fill="var(--berry)"/>
+    <circle cx="58.5" cy="9.5" r="1.3" fill="#fff" opacity=".6"/>
+  </svg>
+</header>
+
+<section class="panel deco-r" aria-labelledby="hBoard">
+  <h2 id="hBoard">당첨 번호</h2>
+  <div class="board" id="board"></div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div class="center" id="revealWrap" hidden><button class="btn" id="revealBtn" type="button">오늘 번호 확인하기</button></div>
+</section>
+
+<section class="panel" id="videoPanel" aria-labelledby="hVideo" hidden>
+  <h2 id="hVideo">추첨 영상</h2>
+  <div class="screen" id="screen"></div>
+  <div class="vtabs" id="vtabs"></div>
+</section>
+
+<section class="panel deco-l" aria-labelledby="hCheck">
+  <h2 id="hCheck">내 카드 확인</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabNo" aria-selected="true" aria-controls="paneNo" type="button">카드 No.로 확인</button>
+    <button class="tab" role="tab" id="tabNum" aria-selected="false" aria-controls="paneNum" type="button">번호로 확인</button>
+  </div>
+  <div id="paneNo" role="tabpanel" aria-labelledby="tabNo">
+    <form class="noform" id="noForm" autocomplete="off">
+      <label>No.<input id="noInput" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="000" aria-label="카드 번호"></label>
+      <button class="btn" type="submit">확인</button>
+    </form>
+    <p class="hint">카드 번호 내지 맨 아래 <b>No.</b> 뒤의 숫자만 넣으면 됩니다.</p>
+  </div>
+  <div id="paneNum" role="tabpanel" aria-labelledby="tabNum" hidden>
+    <div class="grid" id="grid"></div>
+    <div class="pickbar"><span id="pickCount">카드의 번호 6개를 눌러 주세요</span><button type="button" id="pickClear">다시 고르기</button></div>
+  </div>
+  <div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<section class="panel" aria-labelledby="hRank">
+  <h2 id="hRank">등수 기준</h2>
+  <table>
+    <thead><tr><th>등수</th><th>맞힌 번호</th><th>인원</th><th>상품</th></tr></thead>
+    <tbody id="rankBody"></tbody>
+  </table>
+  <p class="note">당첨 번호는 3일간 2개씩, 행운 번호는 마지막 날 공개됩니다.</p>
+</section>
+
+<footer>
+  <svg class="trees" viewBox="0 0 360 90" aria-hidden="true">
+    <g fill="var(--tree)">
+      <path d="M30 86 46 52H38L52 28H45L58 8 71 28H64L78 52H70L86 86Z"/>
+      <path d="M92 86 102 64H97L106 48H101L110 34 119 48H114L123 64H118L128 86Z"/>
+      <path d="M150 86 170 46H160L178 16H169L184 -2 199 16H190L208 46H198L218 86Z" transform="translate(0 6)"/>
+      <path d="M232 86 242 64H237L246 48H241L250 34 259 48H254L263 64H258L268 86Z"/>
+      <path d="M276 86 292 52H284L298 28H291L304 8 317 28H310L324 52H316L332 86Z"/>
+    </g>
+    <path d="M184 0l2.6 5.4 6 .9-4.3 4.2 1 5.9-5.3-2.8-5.3 2.8 1-5.9-4.3-4.2 6-.9z" fill="var(--gold)" transform="translate(0 3)"/>
+    <path d="M0 84c40-8 80-8 120-2s80 8 120 2 80-8 120-2v8H0z" fill="var(--snow)" opacity=".9"/>
+  </svg>
+  <a href="./">크리스마스 카드 영상 다시 보기 →</a>
+  <p>단꿈아이 · 2026</p>
+</footer>
+</main>
+
+<script>
+{
+/* ───── 설정 ───── */
+const DAYS = [
+  { day: 1, label: '1일차', date: '12월 21일 (월)', at: '2026-12-21T14:00:00+09:00' },
+  { day: 2, label: '2일차', date: '12월 22일 (화)', at: '2026-12-22T14:00:00+09:00' },
+  { day: 3, label: '3일차', date: '12월 23일 (수)', at: '2026-12-23T14:00:00+09:00' },
+];
+const CARD_COUNT = 73;
+const RANKS = [
+  { name: '1등',   rule: '6개 모두',        people: 1,  prize: '200,000원', item: '신세계상품권 / 네이버페이 중 택 1' },
+  { name: '2등',   rule: '5개 + 행운번호',  people: 4,  prize: '100,000원', item: '신세계상품권 / 네이버페이 중 택 1' },
+  { name: '3등',   rule: '5개',             people: 10, prize: '50,000원',  item: '신세계상품권 / 네이버페이 중 택 1' },
+  { name: '4등',   rule: '4개',             people: 20, prize: '20,000원',  item: '배달의민족 / 네이버페이 중 택 1' },
+  { name: '5등',   rule: '3개',             people: 35, prize: '10,000원',  item: '네이버페이' },
+  { name: '행운상', rule: '2개 + 행운번호', people: 3,  prize: '5등 상품 + 케이크', item: '네이버페이 1만 원 + 크리스마스 케이크' },
+];
+/* ──────────────── */
+
+const $ = id => document.getElementById(id);
+const nc = n => n <= 9 ? 'n1' : n <= 19 ? 'n2' : 'n3';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+/* 시계: 주소 끝에 ?now=2026-12-22T11:05 을 붙이면 그 시각으로 미리 볼 수 있음 (테스트용) */
+const qNow = new URLSearchParams(location.search).get('now');
+let clockOffset = qNow && !isNaN(Date.parse(qNow + (qNow.length <= 16 ? ':00+09:00' : ''))) ? Date.parse(qNow + (qNow.length <= 16 ? ':00+09:00' : '')) - Date.now() : 0;
+const now = () => Date.now() + clockOffset;
+window.__setClock = iso => { clockOffset = Date.parse(iso) - Date.now(); render(); };
+
+/* 일자별 데이터(lotto-day1.js ~ lotto-day3.js)는 공개 당일에 올림 */
+const loaded = {};
+window.LOTTO_DAY = d => { loaded[d.day] = d; render(); };
+window.__resetDays = () => { for (const k in loaded) delete loaded[k]; };
+function loadDays() {
+  for (const d of DAYS) {
+    if (loaded[d.day]) continue;
+    const s = document.createElement('script');
+    s.src = `lotto-day${d.day}.js?t=${Date.now()}`;
+    s.onerror = () => s.remove();
+    document.head.appendChild(s);
+  }
+}
+
+const isOpen = d => !!loaded[d.day] && now() >= Date.parse(d.at);
+const openDays = () => DAYS.filter(isOpen);
+const latest = () => openDays().slice(-1)[0];
+const seenKey = d => `xmas26-seen-${d.day}`;
+const isSeen = d => d !== latest() || store.get(seenKey(d)) === '1';
+let justFlipped = 0;
+
+/* ── 번호판 ── */
+function renderBoard() {
+  $('board').innerHTML = DAYS.map(d => {
+    const open = isOpen(d), data = loaded[d.day], hidden = open && !isSeen(d);
+    const ball = (n, lucky) => {
+      if (!open) return `<span class="ball wait${lucky ? ' lucky' : ''}" aria-label="공개 전">?</span>`;
+      if (hidden) return `<span class="ball cover" aria-label="가려진 번호">★</span>`;
+      return `<span class="ball ${nc(n)}${lucky ? ' lucky' : ''}${justFlipped === d.day ? ' pop' : ''}">${n}</span>`;
+    };
+    let balls = (open ? data.nums : [0, 0]).map(n => ball(n, false)).join('');
+    if (d.day === 3) balls += ball(open ? data.lucky : 0, true);
+    return `<div class="day d${d.day}${open ? ' on' : ''}"><b>${d.label}</b><small>${d.date}</small><div class="balls">${balls}</div>${d.day === 3 ? '<span class="lucky-tag">금색 테두리 = 행운번호</span>' : ''}</div>`;
+  }).join('');
+  const l = latest();
+  $('revealWrap').hidden = !(l && !isSeen(l));
+}
+
+/* ── 남은 시간 ── */
+function fmtLeft(ms) {
+  const m = Math.ceil(ms / 60000), dd = Math.floor(m / 1440), hh = Math.floor(m % 1440 / 60), mm = m % 60;
+  if (dd) return `${dd}일 ${hh}시간 ${mm}분`;
+  if (hh) return `${hh}시간 ${mm}분`;
+  if (m > 1) return `${mm}분`;
+  const s = Math.max(1, Math.ceil(ms / 1000));
+  return `${s}초`;
+}
+function renderStatus() {
+  const next = DAYS.find(d => !isOpen(d));
+  const l = latest();
+  if (!next) { $('status').innerHTML = '모든 번호가 공개되었습니다. 아래에서 내 등수를 확인해 보세요!'; return; }
+  const left = Date.parse(next.at) - now();
+  if (left > 0) {
+    $('status').innerHTML = `${next.label} 번호 공개까지 <span class="cd">${fmtLeft(left)}</span><br><small style="color:var(--dim)">${next.date} 오후 2시 공개</small>`;
+  } else {
+    $('status').innerHTML = `${next.label} 번호가 곧 공개됩니다.<br><button class="btn ghost" type="button" onclick="location.reload()" style="margin-top:10px">새로고침</button>`;
+  }
+  if (l && !isSeen(l)) $('status').innerHTML = watchedOk(l) ? `${l.label} 추첨 영상을 보셨나요? 아래 버튼을 눌러 번호를 확인해 보세요.` : `${l.label} 번호가 공개되었습니다! 아래 추첨 영상을 재생하면 번호를 확인할 수 있습니다.`;
+}
+
+/* ── 영상 ── */
+let vDay = 0, vNewest = 0;
+const ytId = link => ((link || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/) || [])[1];
+function renderVideo(force) {
+  const days = openDays();
+  $('videoPanel').hidden = !days.length;
+  if (!days.length) { vDay = vNewest = 0; return; }
+  const newest = days[days.length - 1].day;
+  /* 새 날짜가 열리면 그날 영상으로 바꿈 */
+  if (newest !== vNewest || !days.some(d => d.day === vDay)) { vNewest = newest; vDay = newest; force = true; }
+  $('vtabs').innerHTML = days.length > 1 ? days.map(d => `<button type="button" data-d="${d.day}" aria-pressed="${d.day === vDay}">${d.label}</button>`).join('') : '';
+  if (!force) return;
+  const day = vDay, id = ytId(loaded[day].video);
+  $('hVideo').textContent = `${DAYS[day - 1].label} 추첨 영상`;
+  if (!id) { $('screen').innerHTML = `<div class="ph">추첨 영상을 준비하고 있습니다</div>`; return; }
+  $('screen').innerHTML = '<div id="ytp"></div>';
+  loadYT().then(() => {
+    new YT.Player('ytp', {
+      host: 'https://www.youtube-nocookie.com', videoId: id,
+      playerVars: { rel: 0, playsinline: 1 },
+      events: { onStateChange: e => { if (e.data === 1 || e.data === 0) markWatched(day); } }
+    });
+  }).catch(() => {
+    /* 유튜브 연결 도구를 못 불러오면: 화면을 누르는 순간 본 것으로 처리 */
+    if (vDay !== day) return;
+    $('screen').innerHTML = `<button class="cover" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>추첨 영상 보기</span></button>`;
+    $('screen').querySelector('.cover').onclick = () => {
+      markWatched(day);
+      $('screen').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&autoplay=1" title="${DAYS[day - 1].label} 추첨 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    };
+  });
+}
+/* 유튜브 재생 감지 도구 */
+let ytPromise = null;
+function loadYT() {
+  if (ytPromise) return ytPromise;
+  ytPromise = new Promise((res, rej) => {
+    if (window.YT && YT.Player) return res();
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); res(); };
+    const sc = document.createElement('script');
+    sc.src = 'https://www.youtube.com/iframe_api';
+    sc.onerror = () => rej();
+    document.head.appendChild(sc);
+    setTimeout(() => rej(), 10000);
+  });
+  ytPromise.catch(() => { ytPromise = Promise.reject(); ytPromise.catch(() => {}); });
+  return ytPromise;
+}
+/* 영상을 재생해야 그날 번호를 볼 수 있음 (영상 링크가 없으면 바로 볼 수 있음) */
+const watchKey = d => `xmas26-watched-${d.day}`;
+const watched = d => !ytId(loaded[d.day] && loaded[d.day].video) || store.get(watchKey(d)) === '1';
+function markWatched(day) {
+  const d = DAYS[day - 1];
+  if (store.get(watchKey(d)) === '1') return;
+  store.set(watchKey(d), '1'); watchedNow[day] = 1;
+  renderGate(); renderStatus(); renderResult();
+}
+const watchedNow = {};
+const watchedOk = d => watched(d) || !!watchedNow[d.day];
+function renderGate() {
+  const l = latest(), b = $('revealBtn');
+  if (!l || isSeen(l)) return;
+  const ok = watchedOk(l);
+  b.setAttribute('aria-disabled', ok ? 'false' : 'true');
+  b.textContent = ok ? '오늘 번호 확인하기' : '▶ 추첨 영상을 먼저 봐 주세요';
+}
+function goVideo() {
+  const l = latest(); if (l && vDay !== l.day) { vDay = l.day; renderVideo(true); }
+  $('videoPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const sc = $('screen'); sc.classList.remove('flash'); void sc.offsetWidth; sc.classList.add('flash');
+}
+$('vtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; vDay = +b.dataset.d; renderVideo(true); });
+
+/* ── 오늘 번호 확인 ── */
+function flip(quiet) {
+  const l = latest(); if (!l || isSeen(l)) return;
+  if (!watchedOk(l)) { if (quiet !== true) goVideo(); return; }
+  store.set(seenKey(l), '1'); justFlipped = l.day;
+  render(); justFlipped = 0;
+}
+$('revealBtn').addEventListener('click', () => flip());
+
+/* ── 등수 ── */
+function rankOf(m, lucky) {
+  if (m === 6) return RANKS[0];
+  if (m === 5) return lucky ? RANKS[1] : RANKS[2];
+  if (m === 4) return RANKS[3];
+  if (m === 3) return RANKS[4];
+  if (m === 2 && lucky) return RANKS[5];
+  return null;
+}
+$('rankBody').innerHTML = RANKS.map(r => `<tr><td>${r.name}</td><td>${r.rule}</td><td>${r.people}명</td><td>${r.prize}<small class="item">${r.item}</small></td></tr>`).join('');
+
+/* ── 내 카드 확인 ── */
+let mode = 'no', lastNo = 0;
+const picked = new Set();
+function setMode(m) {
+  mode = m;
+  $('tabNo').setAttribute('aria-selected', m === 'no'); $('tabNum').setAttribute('aria-selected', m === 'num');
+  $('paneNo').hidden = m !== 'no'; $('paneNum').hidden = m !== 'num';
+  renderResult();
+}
+$('tabNo').onclick = () => setMode('no');
+$('tabNum').onclick = () => setMode('num');
+
+$('noForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = parseInt($('noInput').value, 10);
+  lastNo = n >= 1 && n <= CARD_COUNT ? n : -1;
+  $('noInput').blur();
+  flip(true);
+  renderResult();
+});
+$('grid').innerHTML = Array.from({ length: 30 }, (_, i) => `<button class="pick ${nc(i + 1)}" type="button" data-n="${i + 1}" aria-pressed="false">${i + 1}</button>`).join('');
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('.pick'); if (!b) return;
+  const n = +b.dataset.n;
+  if (picked.has(n)) picked.delete(n); else if (picked.size < 6) picked.add(n); else return;
+  b.setAttribute('aria-pressed', picked.has(n));
+  if (picked.size === 6) flip(true);
+  renderResult();
+});
+$('pickClear').onclick = () => { picked.clear(); document.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-pressed', 'false')); renderResult(); };
+
+function renderResult() {
+  const box = $('result');
+  $('pickCount').textContent = picked.size < 6 ? `카드의 번호 6개를 눌러 주세요 (${picked.size}/6)` : '6개 모두 골랐습니다';
+  let html = '';
+  if (mode === 'no') {
+    if (!lastNo) { box.className = 'result'; return; }
+    if (lastNo < 0) { box.className = 'result show'; box.innerHTML = `<p class="msg">카드 번호를 확인해 주세요.</p><p class="sub">No. 1부터 ${CARD_COUNT}까지 넣을 수 있습니다.</p>`; return; }
+  } else if (picked.size < 6) { box.className = 'result'; return; }
+
+  const l0 = latest();
+  if (l0 && !isSeen(l0)) {
+    const ok = watchedOk(l0);
+    box.className = 'result show';
+    box.innerHTML = `<p class="msg">${ok ? `「오늘 번호 확인하기」를 누르면<br>결과를 볼 수 있습니다` : `${l0.label} 추첨 영상을 먼저 봐 주세요`}</p><p class="sub">${ok ? '' : '영상을 재생하면 오늘 번호와 내 카드 결과를 볼 수 있습니다.'}</p><div class="center"><button class="btn" type="button" id="gateBtn">${ok ? '오늘 번호 확인하기' : '▶ 추첨 영상 보러 가기'}</button></div>`;
+    $('gateBtn').onclick = () => { if (ok) { flip(); renderResult(); } else goVideo(); };
+    return;
+  }
+  const days = openDays();
+  const head = mode === 'no' ? `<p class="who">No. ${String(lastNo).padStart(3, '0')} 카드</p>` : '';
+  if (!days.length) {
+    box.className = 'result show';
+    box.innerHTML = head + `<p class="msg">아직 공개된 번호가 없습니다.</p><p class="sub">${DAYS[0].date} 오후 2시에 첫 번호 2개가 공개됩니다.</p>`;
+    return;
+  }
+
+  /* 공개된 번호와 내 카드 비교 */
+  const revealed = days.flatMap(d => loaded[d.day].nums);
+  const luckyDay = days.find(d => d.day === 3);
+  const luckyNum = luckyDay ? loaded[3].lucky : null;
+  let hits, hasLucky = false;
+  if (mode === 'no') {
+    hits = days.flatMap(d => (loaded[d.day].hits[lastNo] || []).filter(n => n !== loaded[d.day].lucky));
+    hasLucky = !!luckyDay && (loaded[3].hits[lastNo] || []).includes(luckyNum);
+  } else {
+    hits = revealed.filter(n => picked.has(n));
+    hasLucky = luckyNum != null && picked.has(luckyNum);
+  }
+  const m = hits.length, total = revealed.length;
+  const row = revealed.map(n => `<span class="ball ${nc(n)} ${hits.includes(n) ? 'hit' : 'miss'}">${n}</span>`).join('')
+    + (luckyNum != null ? `<span class="ball ${nc(luckyNum)} lucky ${hasLucky ? 'hit' : 'miss'}">${luckyNum}</span>` : '');
+
+  if (days.length < 3) {
+    const left = 6 - total;
+    const msg = m === total ? `지금까지 모두 맞았어요! 아직 1등 후보입니다` : m ? `공개된 ${total}개 중 ${m}개가 맞았어요` : `공개된 ${total}개 중 맞은 번호는 아직 없어요`;
+    box.className = 'result show';
+    box.innerHTML = head + `<div class="row">${row}</div><p class="msg">${msg}</p><p class="sub">남은 번호 ${left}개와 행운번호는 ${DAYS[days.length].date}${left > 2 ? '부터' : '에'} 공개됩니다.</p>`;
+    return;
+  }
+  const r = rankOf(m, hasLucky);
+  box.className = 'result show';
+  box.innerHTML = head + `<div class="row">${row}</div>`
+    + (r ? `<div class="rank">${r.name}</div><p class="prize">${r.prize}</p><p class="item">${r.item}</p><p class="sub">당첨 번호 ${m}개${hasLucky ? ' + 행운번호' : ''} 맞음 · 축하드립니다!</p>`
+         : `<p class="msg">당첨 번호 ${m}개${hasLucky ? ' + 행운번호' : ''}가 맞았어요</p><p class="sub">${mode === 'num' ? '고른 번호가 카드와 같은지 다시 확인해 주세요.' : ''}</p>`);
+  if (r) confetti();
+}
+
+let lastConfetti = 0;
+function confetti() {
+  if (Date.now() - lastConfetti < 1500) return; lastConfetti = Date.now();
+  const c = document.createElement('div'); c.className = 'confetti'; c.setAttribute('aria-hidden', 'true');
+  const colors = ['#f6cf6a', '#d7313f', '#fbf3df', '#3fae7a'];
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = colors[i % 4];
+    p.style.animationDuration = 1.8 + Math.random() * 1.6 + 's';
+    p.style.animationDelay = Math.random() * .5 + 's';
+    c.appendChild(p);
+  }
+  document.body.appendChild(c); setTimeout(() => c.remove(), 4200);
+}
+
+/* ── 전체 그리기 ── */
+let lastSig = '';
+function render() {
+  const sig = DAYS.map(d => isOpen(d) ? (isSeen(d) ? 2 : 1) : 0).join('');
+  const changed = sig !== lastSig; lastSig = sig;
+  if (changed || justFlipped) { renderBoard(); renderVideo(); renderResult(); }
+  renderGate();
+  renderStatus();
+}
+window.__render = () => { lastSig = ''; render(); };
+
+loadDays();
+render();
+setInterval(() => {
+  const before = lastSig; render();
+  /* 공개 시각이 지나면 새 데이터를 한 번 더 불러옴 */
+  const due = DAYS.find(d => !loaded[d.day] && now() >= Date.parse(d.at));
+  if (due && !window.__retry) { window.__retry = setTimeout(() => { window.__retry = 0; loadDays(); }, 30000); }
+}, 1000);
+}
+</script>
+<script>
+{
+/* 호랑가시나무 잎 장식 */
+const SPRIG = `<svg viewBox="0 0 58 44"><path d="M27 24C18 12 6 8 0 12c4 1 5 5 3 8 5-1 7 2 6 6 4-3 9-3 18-2z" fill="var(--leaf)"/><path d="M29 22c2-12 10-20 18-20-2 3-1 6 2 8-4 1-5 4-3 8-4-1-8 0-17 4z" fill="var(--leaf2)"/><circle cx="27" cy="27" r="5" fill="var(--berry)"/><circle cx="35" cy="27" r="5" fill="var(--berry)"/><circle cx="31" cy="20" r="5" fill="var(--berry)"/><circle cx="29.5" cy="18.5" r="1.4" fill="#fff" opacity=".6"/></svg>`;
+document.querySelectorAll('.panel.deco-r,.panel.deco-l').forEach(p => p.insertAdjacentHTML('afterbegin', `<div class="sprig ${p.classList.contains('deco-r') ? 'tr' : 'tl'}" aria-hidden="true">${SPRIG}</div>`));
+
+/* 전구 줄 */
+const gl = document.getElementById('garland');
+function drawGarland() {
+  const W = Math.max(320, innerWidth), span = 130, n = Math.ceil(W / span);
+  let d = 'M0 6', bulbs = '', k = 0;
+  for (let i = 0; i < n; i++) {
+    const x0 = i * span, x1 = x0 + span, mx = x0 + span / 2;
+    d += ` Q${mx} 36 ${x1} 6`;
+    for (let t = 0.14; t < 1; t += 0.24) {
+      const x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * x1;
+      const y = (1 - t) * (1 - t) * 6 + 2 * (1 - t) * t * 36 + t * t * 6;
+      const c = `var(--b${k % 4 + 1})`;
+      bulbs += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((t - .5) * -50).toFixed(0)})"><rect x="-2.5" y="-1" width="5" height="4" rx="1" fill="var(--wire)"/><ellipse class="bulb" cx="0" cy="9" rx="4.6" ry="7" fill="${c}" style="color:${c};animation-delay:${(k % 5) * .45}s"/></g>`;
+      k++;
+    }
+  }
+  gl.innerHTML = `<svg viewBox="0 0 ${W} 46" preserveAspectRatio="xMidYMin slice"><path d="${d}" fill="none" stroke="var(--wire)" stroke-width="1.6"/>${bulbs}</svg>`;
+}
+drawGarland();
+let gw = innerWidth; addEventListener('resize', () => { if (innerWidth !== gw) { gw = innerWidth; drawGarland(); } });
+
+/* 눈 내리기 */
+const cv = document.getElementById('snow'), cx = cv.getContext('2d');
+const still = false; /* 아이폰 '동작 줄이기'를 켜도 눈이 내리도록 항상 움직임 */
+let flakes = [], W = 0, H = 0, dpr = 1;
+function sizeSnow() {
+  dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const want = Math.round(W * H / 9000);
+  while (flakes.length < want) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 2.2, v: .25 + Math.random() * .6, p: Math.random() * 6.3 });
+  flakes.length = want;
+}
+const snowColor = () => getComputedStyle(document.documentElement).getPropertyValue('--snow').trim() || '#fff';
+let col = snowColor();
+function frame() {
+  cx.clearRect(0, 0, W, H); cx.fillStyle = col;
+  for (const f of flakes) {
+    if (!still) { f.y += f.v; f.p += .01; f.x += Math.sin(f.p) * .3; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } }
+    cx.globalAlpha = .35 + f.r / 5; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
+  }
+  cx.globalAlpha = 1;
+  if (!still) requestAnimationFrame(frame);
+}
+sizeSnow(); frame();
+addEventListener('resize', () => { sizeSnow(); if (still) frame(); });
+window.__snowColor = () => { col = snowColor(); if (still) frame(); };
+}
+</script>
+</body>
+</html>
+TEST LINE
