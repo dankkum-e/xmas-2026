@@ -313,7 +313,8 @@ function fmtLeft(ms) {
 function renderStatus() {
   const next = DAYS.find(d => !isOpen(d));
   const l = latest();
-  if (!next) { $('status').innerHTML = '모든 번호가 공개되었습니다. 아래에서 내 등수를 확인해 보세요!'; return; }
+  if (!next && !(l && !isSeen(l))) { $('status').innerHTML = '모든 번호가 공개되었습니다. 아래에서 내 등수를 확인해 보세요!'; return; }
+  if (!next) { $('status').innerHTML = `${l.label} 번호가 공개되었습니다!<br>아래 버튼을 누르면 추첨 영상이 나오고, 영상이 끝나면 번호가 공개됩니다.`; return; }
   const left = Date.parse(next.at) - now();
   if (left > 0) {
     $('status').innerHTML = `${next.label} 번호 공개까지 <span class="cd">${fmtLeft(left)}</span><br><small style="color:var(--dim)">${next.date} 오후 2시 공개</small>`;
